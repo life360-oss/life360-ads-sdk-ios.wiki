@@ -1,25 +1,39 @@
 # GAM Line Item Setup
 
-This page is for the Ad Ops side of [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM): setting up the GAM order, line item, and creative that receive the passback when a Prebid/Life360 bid wins. It covers **banner only** — based on Prebid's [AdOps Guide to setting up GAM for Prebid-Rendered Mobile](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html).
+This page is for ad ops teams configuring Google Ad Manager to work with [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM). It covers the GAM-side setup: orders/line items and the passback creative that makes the [GAM passback flow](Path-3-Prebid-Server-and-GAM#how-the-gam-passback-works) work. It's based on Prebid's own [Mobile GAM Setup for Header Bidding](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html) guide — this page covers the banner (3rd-party HTML) case only.
 
-## Orders and line items
+## 1. Set up the order and line items
 
-Orders and line items are set up the same way as any other Prebid Server + GAM integration — targeting by key-values, price priority, etc. all work as they normally would. See Prebid's [GAM with Prebid step-by-step guide](https://docs.prebid.org/adops/step-by-step.html) for Advertiser, Order, and Line Item configuration, then come back here for the creative.
+The advertiser → order → line item hierarchy and targeting setup are the same as any other Prebid + GAM header-bidding integration — nothing here is Android-specific:
 
-## Creative setup — banner
+- Line item **type**: Price Priority, one line item (or price bucket) per price point you want to target.
+- **Targeting key-values**: the price-bucket keys the SDK sets on the winning bid (e.g. `hb_pb`, `hb_bidder`, `hb_format`) — line items target on these key-values to match the winning price.
+- Creative setup is where mobile rendering differs from web — see step 2 below.
 
-For a display banner, the line item's creative type is **Third Party HTML** — not the Prebid Universal Creative used in web integrations. The SDK doesn't need GAM to deliver any markup to render; it only needs a signal from the GMA SDK that a winning ad is ready:
+For the full walkthrough of creating the advertiser, order, and line items, see Prebid's [GAM with Prebid guide](https://docs.prebid.org/adops/step-by-step.html) and come back here for the creative.
+
+## 2. Create the banner passback creative
+
+| Scenario | Creative type |
+|---|---|
+| Display Banner | Third party HTML |
+
+Instead of rendering the actual ad creative in GAM, this HTML creative just signals the SDK that a winning bid is ready to render. The SDK's `GamBannerEventHandler` does the actual rendering — see [how the GAM passback works](Path-3-Prebid-Server-and-GAM#how-the-gam-passback-works).
+
+**Creative body:**
 
 ```html
-<script src="https://media.admob.com/api/v1/google_mobile_app_ads.js"></script>
-<script>admob.events.dispatchAppEvent("PrebidAppEvent","%%PATTERN:bidid%%");</script>
+<script type="text/javascript" src="https://media.admob.com/api/v1/google_mobile_app_ads.js">
+</script>
+<script type="text/javascript">admob.events.dispatchAppEvent("PrebidAppEvent","%%PATTERN:bidid%%");</script>
 ```
 
-Paste this as the creative's HTML code. The creative size should match the banner ad size(s) the line item targets — the same sizes you pass to `validGADAdSizes` when constructing `GAMBannerEventHandler` (see [Path 3](Path-3-Prebid-Server-and-GAM)).
+`%%PATTERN:bidid%%` is a GAM creative macro — GAM substitutes it in at serve time.
 
-> [!NOTE]
-> This is the exact `PrebidAppEvent` signal described in [Path 3's "How the GAM passback works"](Path-3-Prebid-Server-and-GAM#how-the-gam-passback-works) — when GAM serves this creative, the GMA SDK dispatches the app event, and `GAMBannerEventHandler` takes over rendering the real winning creative. If this event handler doesn't receive the signal, GAM's own `GADBannerView` renders normally instead.
+Attach this creative to every line item used for Path 3 banner slots. When GAM serves it, the script loads `google_mobile_app_ads.js` and dispatches a `PrebidAppEvent` app event; `GamBannerEventHandler` is listening for that event and takes over rendering with the SDK's winning bid. If the event handler never receives the event (e.g. a non-Prebid line item won instead), GAM's own `AdManagerAdView` renders whatever creative it received normally.
 
 ## Further reading
 
-Interstitial, native, video, and Rewarded Video creative setup are not covered here — see the [upstream Prebid AdOps guide](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html) for those.
+- [GAM with Prebid guide](https://docs.prebid.org/adops/step-by-step.html) — advertiser/order/line item setup
+- [Mobile GAM Setup for Header Bidding](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html) — the source for this page, including the Rewarded Video creative setup (not covered here)
+- [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM) — the SDK-side half of this integration
