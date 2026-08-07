@@ -4,7 +4,7 @@ The Life360 Ads SDK is a mobile ads framework used to inject demand from Life360
 
 ## Features
 **Life360 Ad Request Pipeline**
-An additional bid request is sent to Life360 as a demand source competing alongside Prebid Server. The SDK compares all bids and sends the winning bid to GAM.
+An additional bid request is sent to Life360 ad server as a demand source competing alongside Prebid Server. The SDK compares all bids and sends the winning bid to GAM.
 
 **Owned & Operated Ads**
 Direct ad campaigns are supported via an isOwnedOperated flag. When set, the ad bypasses the auction and is rendered immediately without going through Prebid Server or GAM.
@@ -35,7 +35,7 @@ Relative to upstream Prebid Mobile, this SDK includes the following fixes and im
 ## Ad Request Flow
 The SDK orchestrates the following 9-step flow for each ad request:
 
-1. SDK sends a bid request to Life360
+1. SDK sends a bid request to the Life360 ad server
 2. SDK checks for an Owned & Operated signal — if present, skip to step 9
 3. SDK sends a bid request to Prebid Server
 4. Prebid Server runs the header bidding auction across configured demand partners
