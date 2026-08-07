@@ -1,6 +1,6 @@
 # Path 3 — Prebid Server + Google Ad Manager
 
-> **Nativo + Prebid Server compete for your existing GAM ad slots.** The SDK sets GAM targeting for the winning bid; GAM makes the final call and the SDK takes over rendering if a Prebid/Nativo bid wins.
+> **Life360 + Prebid Server compete for your existing GAM ad slots.** The SDK sets GAM targeting for the winning bid; GAM makes the final call and the SDK takes over rendering if a Prebid/Life360 bid wins.
 
 ## Install the GAM event handlers
 

@@ -6,11 +6,11 @@ This wiki documents three supported integration paths. Pick the one that matches
 
 | Path | Use when… | What you get |
 |---|---|---|
-| **1** | You want Nativo demand only, with no header-bidding auction and no third-party ad server. | The SDK requests a bid from Nativo and renders it directly. No Prebid Server call is made. |
-| **2** | You want Prebid Server's header-bidding auction (plus Nativo as an extra demand source), and the SDK's own rendering engine — without routing through an ad server like GAM. | The SDK requests bids from both Nativo and Prebid Server, picks the winner, and renders it itself. |
-| **3** | You already serve ads through Google Ad Manager and want Prebid Server + Nativo demand competing for those same ad slots. | The SDK requests bids from Nativo and Prebid Server, sets GAM targeting for the winner, lets GAM make the final call, and renders the SDK's creative if a Prebid/Nativo bid wins the GAM auction. |
+| **1** | You want Life360 demand only, with no header-bidding auction and no third-party ad server. | The SDK requests a bid from Life360 and renders it directly. No Prebid Server call is made. |
+| **2** | You want Prebid Server's header-bidding auction (plus Life360 as an extra demand source), and the SDK's own rendering engine — without routing through an ad server like GAM. | The SDK requests bids from both Life360 and Prebid Server, picks the winner, and renders it itself. |
+| **3** | You already serve ads through Google Ad Manager and want Prebid Server + Life360 demand competing for those same ad slots. | The SDK requests bids from Life360 and Prebid Server, sets GAM targeting for the winner, lets GAM make the final call, and renders the SDK's creative if a Prebid/Life360 bid wins the GAM auction. |
 
-See [Path 1](Path-1-Life360-Nativo-Only), [Path 2](Path-2-Prebid-Server), and [Path 3](Path-3-Prebid-Server-and-GAM) for full setup instructions.
+See [Path 1](Path-1-Life360-Only), [Path 2](Path-2-Prebid-Server), and [Path 3](Path-3-Prebid-Server-and-GAM) for full setup instructions.
 
 Already integrated with upstream Prebid Mobile iOS? See the SDK's `MIGRATION.md` — for most apps it is a mechanical dependency- and import-rename with no source changes.
 
@@ -26,7 +26,7 @@ then check the products your integration path needs:
 
 | Product | Required for |
 |---|---|
-| `Life360AdsSDK` | All three paths (core SDK, Nativo demand, Prebid Server client). |
+| `Life360AdsSDK` | All three paths (core SDK, Life360 demand, Prebid Server client). |
 | `Life360AdsSDKGAMEventHandlers` | Path 3 only — GAM event handlers. |
 | `Life360AdsSDKAdMobAdapters` | Optional — AdMob mediation adapter, not covered by this guide. |
 | `Life360AdsSDKMAXAdapters` | Optional — AppLovin MAX mediation adapter, not covered by this guide. |
@@ -49,4 +49,4 @@ end
 > **Import names.** Every source file that touches the SDK imports `Life360AdsSDK` (and `Life360AdsSDKGAMEventHandlers` for Path 3). Class names are unchanged from upstream Prebid Mobile — e.g. `Prebid`, `Targeting`, `BannerView`, `InterstitialRenderingAdUnit`, `GAMUtils`.
 
 ---
-Next: [Path 1 — Life360 / Nativo Only](Path-1-Life360-Nativo-Only)
+Next: [Path 1 — Life360 Only](Path-1-Life360-Only)

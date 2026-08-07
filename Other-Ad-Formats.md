@@ -1,6 +1,6 @@
 # Other Ad Formats
 
-This wiki focuses on banner ads end-to-end, and interstitials for Path 3. Every ad format that upstream Prebid Mobile supports (native, rewarded, in-app native, video) is available unchanged, and participates in the same Nativo + Prebid Server bidding described in [Installation](Installation). Full API reference for each format is in the upstream [Prebid Mobile iOS documentation](https://docs.prebid.org/prebid-mobile/pbm-api/ios/code-integration-ios.html); only the module names and initializers change, per the table below.
+This wiki focuses on banner ads end-to-end, and interstitials for Path 3. Every ad format that upstream Prebid Mobile supports (native, rewarded, in-app native, video) is available unchanged, and participates in the same Life360 + Prebid Server bidding described in [Installation](Installation). Full API reference for each format is in the upstream [Prebid Mobile iOS documentation](https://docs.prebid.org/prebid-mobile/pbm-api/ios/code-integration-ios.html); only the module names and initializers change, per the table below.
 
 | Format | Rendering class | Standalone / Prebid Server init | GAM init |
 |---|---|---|---|
@@ -8,4 +8,4 @@ This wiki focuses on banner ads end-to-end, and interstitials for Path 3. Every 
 | Interstitial | `InterstitialRenderingAdUnit` | `init(configID:)` or `init(configID:minSizePercentage:)` | `init(configID:eventHandler:)` with `GAMInterstitialEventHandler` |
 
 ---
-Next: [Nativo-Specific Features](Nativo-Specific-Features)
+Next: [Life360-Specific Features](Life360-Specific-Features)

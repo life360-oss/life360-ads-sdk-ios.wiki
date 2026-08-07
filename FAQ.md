@@ -14,4 +14,4 @@ Yes — a `BannerView`/`InterstitialRenderingAdUnit` constructed without an even
 
 ### Where do I go for base Prebid Mobile API documentation?
 
-This fork keeps the entire upstream Prebid Mobile public API surface intact. For anything not specific to Nativo demand (targeting, native ad assets, video parameters, rewarded ads, GDPR/CCPA consent, etc.), see the official [Prebid Mobile iOS documentation](https://docs.prebid.org/prebid-mobile/pbm-api/ios/code-integration-ios.html).
+This fork keeps the entire upstream Prebid Mobile public API surface intact. For anything not specific to Life360 demand (targeting, native ad assets, video parameters, rewarded ads, GDPR/CCPA consent, etc.), see the official [Prebid Mobile iOS documentation](https://docs.prebid.org/prebid-mobile/pbm-api/ios/code-integration-ios.html).

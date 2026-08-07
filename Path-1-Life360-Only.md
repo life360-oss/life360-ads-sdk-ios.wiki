@@ -1,10 +1,10 @@
-# Path 1 — Life360 / Nativo Only
+# Path 1 — Life360 Only
 
-> **No Prebid Server.** The SDK requests a bid from Nativo only and renders it directly — no header-bidding auction, no ad server round trip.
+> **No Prebid Server.** The SDK requests a bid from Life360 only and renders it directly — no header-bidding auction, no ad server round trip.
 
 ## Initialize the SDK
 
-Call `Life360Ads.initializeWithoutPrebid()` once at app launch, typically from `application(_:didFinishLaunchingWithOptions:)`. This skips the Prebid Server status check and tells every ad unit created afterward to skip the Prebid Server bid request entirely — only the Nativo request runs.
+Call `Life360Ads.initializeWithoutPrebid()` once at app launch, typically from `application(_:didFinishLaunchingWithOptions:)`. This skips the Prebid Server status check and tells every ad unit created afterward to skip the Prebid Server bid request entirely — only the Life360 request runs.
 
 `PrebidMobile/Swift/Nativo/Life360Ads.swift`
 
@@ -22,7 +22,7 @@ func application(
 }
 ```
 
-Optionally opt in to sharing precise device location with Nativo (independent of Prebid Server's own location sharing, which has no effect on this path):
+Optionally opt in to sharing precise device location with Life360 (independent of Prebid Server's own location sharing, which has no effect on this path):
 
 ```swift
 Life360Ads.shared.shareGeoLocationWithNativo = true
@@ -55,13 +55,13 @@ extension MyViewController: BannerViewDelegate {
     }
 
     func bannerView(_ bannerView: BannerView, didFailToReceiveAdWith error: Error) {
-        // No Nativo demand for this request.
+        // No Life360 demand for this request.
     }
 }
 ```
 
 > [!NOTE]
-> **Distinguishing a Nativo win.** Conform to `NativoBannerViewDelegate` (which extends `BannerViewDelegate`) instead, if you want a separate callback fired specifically for Nativo-rendered creatives — see [Nativo-Specific Features](Nativo-Specific-Features).
+> **Distinguishing a Life360 win.** Conform to `NativoBannerViewDelegate` (which extends `BannerViewDelegate`) instead, if you want a separate callback fired specifically for Life360-rendered creatives — see [Life360-Specific Features](Life360-Specific-Features).
 
 ---
 Next: [Path 2 — Prebid Server](Path-2-Prebid-Server)
