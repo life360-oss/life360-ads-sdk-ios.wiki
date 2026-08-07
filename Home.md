@@ -24,13 +24,13 @@ When using GAM as the ad server, clicks within a Nativo or Prebid ad are tracked
 ## Improvements & Bug Fixes
 Relative to upstream Prebid Mobile, this SDK includes the following fixes and improvements:
 
-**Viewability Tracking** — Scroll-based viewability tracking replacing the upstream poll-based approach, for more accurate measurement
-**MRAID Expand** — Improved MRAID expand support with better animations and no glitching
-**iframe Handling** — Within expanded ad content, fix to allow iframes to load
-**Ad Refresh Handling** — Fix for ad refresh lifecycle management
-**bURL Tracker** — Fix for auction macro replacement in billing URL tracking
-**Rendering** — Background color to match system dark/light default
-**GAM Event Handlers** — Click and impression callbacks for GAM-rendered ads
+* **Viewability Tracking** — Scroll-based viewability tracking replacing the upstream poll-based approach, for more accurate measurement
+* **MRAID Expand** — Improved MRAID expand support with better animations and no glitching
+* **iframe Handling** — Within expanded ad content, fix to allow iframes to load
+* **Ad Refresh Handling** — Fix for ad refresh lifecycle management
+* **bURL Tracker** — Fix for auction macro replacement in billing URL tracking
+* **Rendering** — Background color to match system dark/light default
+* **GAM Event Handlers** — Click and impression callbacks for GAM-rendered ads
 
 ## Ad Request Flow
 The SDK orchestrates the following 9-step flow for each ad request:
