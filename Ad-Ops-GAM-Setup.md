@@ -1,4 +1,4 @@
-# GAM Line Item Setup (Ad Ops)
+# GAM Line Item Setup
 
 This page is for the Ad Ops side of [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM): setting up the GAM order, line item, and creative that receive the passback when a Prebid/Life360 bid wins. It covers **banner only** — based on Prebid's [AdOps Guide to setting up GAM for Prebid-Rendered Mobile](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html).
 
