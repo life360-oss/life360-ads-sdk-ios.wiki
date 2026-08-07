@@ -22,6 +22,8 @@ For a banner ad slot, the round trip between the SDK and GAM breaks down into th
 > [!NOTE]
 > `GAMBannerEventHandler` (below) implements this entire flow for you — you don't need to touch `google_mobile_app_ads.js`, `PrebidAppEvent`, or `mraid.js` directly. See the [upstream Prebid documentation](https://docs.prebid.org/prebid-mobile/modules/rendering/ios-sdk-integration-gam.html) for the equivalent flow for interstitial, native, and video passbacks.
 
+For the Ad Ops side of this — the GAM order, line item, and Third Party HTML creative that trigger this flow — see [GAM Line Item Setup](GAM-Line-Item-Setup).
+
 ## Install the GAM event handlers
 
 In addition to `Life360AdsSDK`, add the `Life360AdsSDKGAMEventHandlers` product/pod (see [Installation](Installation)).
