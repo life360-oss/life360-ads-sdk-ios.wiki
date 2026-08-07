@@ -2,6 +2,26 @@
 
 > **Life360 + Prebid Server compete for your existing GAM ad slots.** The SDK sets GAM targeting for the winning bid; GAM makes the final call and the SDK takes over rendering if a Prebid/Life360 bid wins.
 
+## How the GAM passback works
+
+For a banner ad slot, the round trip between the SDK and GAM breaks down into these steps:
+
+1. The SDK calls Prebid Server, which supplies one or more bids (competing against the Life360 bid — see [Installation](Installation)).
+2. The SDK adds targeting values for the winning bid to the GMA SDK.
+3. The GMA SDK calls GAM, which makes the ad decision.
+4. If GAM selects the SDK's 3rd-party HTML creative for the banner:
+   1. The GMA SDK writes HTML to a webview, loading `google_mobile_app_ads.js`.
+   2. That script triggers a `PrebidAppEvent`.
+   3. The app event triggers the SDK to take over rendering the creative:
+      1. The SDK fires the Prebid Server win event.
+      2. If a 3rd-party rendering SDK is in use, the SDK calls it to render the creative.
+      3. Otherwise, the SDK writes the creative into an iframe inside its own internal `WebView`, replacing the GMA SDK's `WebView`.
+         1. It injects `mraid.js` into the webview so the creative can listen for MRAID events (resize, etc.).
+         2. It sends state to the creative (e.g. `viewable`), which may trigger impression tracking within the creative.
+
+> [!NOTE]
+> `GAMBannerEventHandler` (below) implements this entire flow for you — you don't need to touch `google_mobile_app_ads.js`, `PrebidAppEvent`, or `mraid.js` directly. See the [upstream Prebid documentation](https://docs.prebid.org/prebid-mobile/modules/rendering/ios-sdk-integration-gam.html) for the equivalent flow for interstitial, native, and video passbacks.
+
 ## Install the GAM event handlers
 
 In addition to `Life360AdsSDK`, add the `Life360AdsSDKGAMEventHandlers` product/pod (see [Installation](Installation)).
