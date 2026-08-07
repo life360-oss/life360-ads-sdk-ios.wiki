@@ -6,7 +6,7 @@ This wiki documents three supported integration paths. Pick the one that matches
 
 | Path | Use when… | What you get |
 |---|---|---|
-| **1** | You want Life360 demand only, with no header-bidding auction and no third-party ad server. | The SDK requests a bid from Life360 and renders it directly. No Prebid Server call is made. |
+| **1** | You want Life360 demand only, with no header-bidding auction and no third-party ad server. | The SDK requests a bid from the Life360 ad server and renders it directly. No Prebid Server call is made. |
 | **2** | You want Prebid Server's header-bidding auction (plus Life360 as an extra demand source), and the SDK's own rendering engine — without routing through an ad server like GAM. | The SDK requests bids from both Life360 and Prebid Server, picks the winner, and renders it itself. |
 | **3** | You already serve ads through Google Ad Manager and want Prebid Server + Life360 demand competing for those same ad slots. | The SDK requests bids from Life360 and Prebid Server, sets GAM targeting for the winner, lets GAM make the final call, and renders the SDK's creative if a Prebid/Life360 bid wins the GAM auction. |
 
