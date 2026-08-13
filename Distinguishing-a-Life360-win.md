@@ -8,7 +8,7 @@ The when an ad from Life360 wins a bid, rendering rules are applied to make the 
 `PrebidMobile/Swift/Nativo/NativoBannerViewDelegate.swift`
 
 ```swift
-extension MyViewController: NativoBannerViewDelegate {
+extension MyViewController: Life360BannerViewDelegate {
     func bannerView(_ bannerView: BannerView, didReceiveNativoAdWithSize adSize: CGSize) {
         // Fires instead of bannerView(_:didReceiveAdWithAdSize:) for a Life360 win.
     }
