@@ -5,7 +5,7 @@ The when an ad from Life360 wins a bid, rendering rules are applied to make the 
 
 `Life360BannerViewDelegate` extends `BannerViewDelegate` with a Life360-specific load callback, useful when your app needs to treat a Life360 win differently from a regular display win:
 
-`PrebidMobile/Swift/Nativo/NativoBannerViewDelegate.swift`
+`PrebidMobile/Swift/Life360/Life360BannerViewDelegate.swift`
 
 ```swift
 extension MyViewController: Life360BannerViewDelegate {
