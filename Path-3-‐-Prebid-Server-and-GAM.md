@@ -80,26 +80,6 @@ view.addSubview(bannerView!)
 bannerView?.loadAd()
 ```
 
-## Request an interstitial ad
-
-Interstitials follow the same pattern with `GAMInterstitialEventHandler` and `InterstitialRenderingAdUnit`:
-
-`InternalTestApp/.../Adapters/Prebid/GAM/PrebidGAMInterstitialController.swift`
-
-```swift
-let eventHandler = GAMInterstitialEventHandler(adUnitID: "/YOUR/GAM_AD_UNIT_ID")
-
-interstitial = InterstitialRenderingAdUnit(
-    configID: "YOUR_CONFIG_ID",
-    minSizePercentage: CGSize(width: 30, height: 30),
-    eventHandler: eventHandler
-)
-interstitial?.delegate = self
-interstitial?.loadAd()
-
-// Later, once interstitial?.isReady == true:
-interstitial?.show(from: self)
-```
 
 ---
 Next: [Switching Paths at Runtime](Switching-Paths-at-Runtime)
