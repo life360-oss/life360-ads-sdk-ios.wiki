@@ -9,7 +9,7 @@ The when an ad from Life360 wins a bid, rendering rules are applied to make the 
 
 ```swift
 extension MyViewController: Life360BannerViewDelegate {
-    func bannerView(_ bannerView: BannerView, didReceiveNativoAdWithSize adSize: CGSize) {
+    func bannerView(_ bannerView: BannerView, didReceiveLife360AdWithSize adSize: CGSize) {
         // Fires instead of bannerView(_:didReceiveAdWithAdSize:) for a Life360 win.
     }
 }
