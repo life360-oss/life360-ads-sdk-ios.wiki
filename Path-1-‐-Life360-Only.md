@@ -21,12 +21,6 @@ func application(
 }
 ```
 
-Optionally opt in to sharing precise device location with Life360 (independent of Prebid Server's own location sharing, which has no effect on this path):
-
-```swift
-Life360Ads.shared.shareGeoLocationWithNativo = true
-```
-
 ## Request a banner ad
 
 Construct a `BannerView` with a `configID` and an ad size, and call `loadAd()`. With no event handler supplied, the view falls back to a standalone handler that simply renders whichever creative the SDK receives — there is no ad-server round trip to wait on.
