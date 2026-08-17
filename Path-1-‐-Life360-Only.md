@@ -23,7 +23,7 @@ func application(
 
 ## Request a banner ad
 
-Construct a `BannerView` with a `configID` and an ad size, and call `loadAd()`. With no event handler supplied, the view falls back to a standalone handler that simply renders whichever creative the SDK receives — there is no ad-server round trip to wait on.
+Construct a `BannerView` with a `configID` and an ad size, and call `loadAd()`. 
 
 ```swift
 import Life360AdsSDK
