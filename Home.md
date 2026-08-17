@@ -33,7 +33,7 @@ Relative to upstream Prebid Mobile, this SDK includes the following fixes and im
 * **GAM Event Handlers** — Click and impression callbacks for GAM-rendered ads
 
 ## Ad Request Flow
-![Life360 Ads SDK Request Flow](https://media-cdn.atlassian.com/file/6c9b6107-83b9-469a-a275-958cd223016f/image/cdn?allowAnimated=true&client=2bac9514-eb1e-4954-9f60-47fb1db54969&collection=contentId-5086085397&height=250&max-age=2592000&mode=full-fit&source=mediaCard&token=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiIyYmFjOTUxNC1lYjFlLTQ5NTQtOWY2MC00N2ZiMWRiNTQ5NjkiLCJhY2Nlc3MiOnsidXJuOmZpbGVzdG9yZTpjb2xsZWN0aW9uOmNvbnRlbnRJZC01MDg2MDg1Mzk3IjpbInJlYWQiXX0sImV4cCI6MTc4Njk4OTg4OSwibmJmIjoxNzg2OTg3MDA5LCJhYUlkIjoiNzEyMDIwOjYxODEwMTExLTA0ZTktNDY5YS04YjBmLTgzMjJhNTBkYmZlZSIsImh0dHBzOi8vaWQuYXRsYXNzaWFuLmNvbS9hcHBBY2NyZWRpdGVkIjpmYWxzZSwiYXV0aFR5cGUiOiJzZXNzaW9uIn0.S-gT70IPbXThGchxJNmDjgNzv-NbAjJ9wHzMo_UxGgo&width=1266#media-blob-url=true&id=6c9b6107-83b9-469a-a275-958cd223016f&clientId=2bac9514-eb1e-4954-9f60-47fb1db54969&contextId=contentId-5086085397&collection=contentId-5086085397)
+![Life360 Ads SDK Request Flow](https://images.ctfassets.net/nywvtjnh7p05/2ShgHkCy3wbpmRKBiKZvmO/7c709174193b6166e500dd81e5e702d9/805x854__1_.png?w=1920&fm=webp)
 
 The SDK orchestrates the following 9-step flow for each ad request:
 
