@@ -12,7 +12,7 @@ This wiki documents three supported integration paths. Pick the one that matches
 
 See [Path 1](Path-1-Life360-Only), [Path 2](Path-2-Prebid-Server), and [Path 3](Path-3-Prebid-Server-and-GAM) for full setup instructions.
 
-Already integrated with upstream Prebid Mobile iOS? See the SDK's `MIGRATION.md` — for most apps it is a mechanical dependency- and import-rename with no source changes.
+Already integrated with upstream Prebid Mobile iOS? See the [Migration Guide](https://github.com/life360-oss/life360-ads-sdk-ios/blob/develop/MIGRATION.md) — for most apps it is a mechanical dependency- and import-rename with no source changes.
 
 ## Swift Package Manager
 
