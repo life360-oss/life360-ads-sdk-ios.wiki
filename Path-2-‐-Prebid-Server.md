@@ -33,12 +33,6 @@ func application(
 }
 ```
 
-Optionally share device location with Prebid Server and its demand partners (distinct from `shareGeoLocationWithNativo`):
-
-```swift
-Prebid.shared.shareGeoLocation = true
-```
-
 ## Request a banner ad
 
 The call is identical to Path 1 — construct a `BannerView` the same way. Now that Prebid Server demand is enabled, the SDK also requests a bid from Prebid Server and picks whichever of Life360 / Prebid Server wins before rendering:
