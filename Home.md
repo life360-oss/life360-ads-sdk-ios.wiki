@@ -24,7 +24,7 @@ When using GAM as the ad server, clicks within a Life360 or Prebid ad are tracke
 ## Improvements & Bug Fixes
 Relative to upstream Prebid Mobile, this SDK includes the following fixes and improvements:
 
-* **Viewability Tracking** — Scroll-based viewability tracking replacing the upstream poll-based approach, for more accurate measurement
+* **Viewability Tracking** — Scroll-based viewability tracking replacing the poll-based approach, for more accurate measurement
 * **MRAID Expand** — Improved MRAID expand support with better animations and no glitching
 * **iframe Handling** — Within expanded ad content, fix to allow iframes to load
 * **Ad Refresh Handling** — Fix for ad refresh lifecycle management
@@ -33,6 +33,8 @@ Relative to upstream Prebid Mobile, this SDK includes the following fixes and im
 * **GAM Event Handlers** — Click and impression callbacks for GAM-rendered ads
 
 ## Ad Request Flow
+![Life360 Ads SDK Request Flow](https://media-cdn.atlassian.com/file/6c9b6107-83b9-469a-a275-958cd223016f/image/cdn?allowAnimated=true&client=2bac9514-eb1e-4954-9f60-47fb1db54969&collection=contentId-5086085397&height=250&max-age=2592000&mode=full-fit&source=mediaCard&token=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiIyYmFjOTUxNC1lYjFlLTQ5NTQtOWY2MC00N2ZiMWRiNTQ5NjkiLCJhY2Nlc3MiOnsidXJuOmZpbGVzdG9yZTpjb2xsZWN0aW9uOmNvbnRlbnRJZC01MDg2MDg1Mzk3IjpbInJlYWQiXX0sImV4cCI6MTc4Njk4OTg4OSwibmJmIjoxNzg2OTg3MDA5LCJhYUlkIjoiNzEyMDIwOjYxODEwMTExLTA0ZTktNDY5YS04YjBmLTgzMjJhNTBkYmZlZSIsImh0dHBzOi8vaWQuYXRsYXNzaWFuLmNvbS9hcHBBY2NyZWRpdGVkIjpmYWxzZSwiYXV0aFR5cGUiOiJzZXNzaW9uIn0.S-gT70IPbXThGchxJNmDjgNzv-NbAjJ9wHzMo_UxGgo&width=1266#media-blob-url=true&id=6c9b6107-83b9-469a-a275-958cd223016f&clientId=2bac9514-eb1e-4954-9f60-47fb1db54969&contextId=contentId-5086085397&collection=contentId-5086085397)
+
 The SDK orchestrates the following 9-step flow for each ad request:
 
 1. SDK sends a bid request to the Life360 ad server
