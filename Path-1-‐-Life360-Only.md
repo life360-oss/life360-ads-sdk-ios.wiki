@@ -53,8 +53,5 @@ extension MyViewController: BannerViewDelegate {
 }
 ```
 
-> [!NOTE]
-> **Distinguishing a Life360 win.** Conform to `Life360BannerViewDelegate` (which extends `BannerViewDelegate`) instead, if you want a separate callback fired specifically for Life360-rendered creatives — see [Life360-Specific Features](Life360-Specific-Features).
-
 ---
 Next: [Path 2 — Prebid Server](Path-2-Prebid-Server)
