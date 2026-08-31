@@ -2,7 +2,7 @@
 
 The SDK supports toggling Prebid Server demand off within a single BannerView instance by setting  `BannerView.adUnitConfig.prebidServerEnabled` to false.
 
-```
+```swift
 // Initialize Prebid as normal
 PrebidMobile.initializeSdk(applicationContext, serverURL)
 
