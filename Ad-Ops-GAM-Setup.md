@@ -1,6 +1,6 @@
 # GAM Line Item Setup
 
-This page is for ad ops teams configuring Google Ad Manager to work with [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM). It covers the GAM-side setup: orders/line items and the passback creative that makes the [GAM passback flow](Path-3-Prebid-Server-and-GAM#how-the-gam-passback-works) work. It's based on Prebid's own [Mobile GAM Setup for Header Bidding](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html) guide — this page covers the banner (3rd-party HTML) case only.
+This page is for ad ops teams configuring Google Ad Manager to work with [Path 3 — Prebid Server + Google Ad Manager](Path-3-‐-Prebid-Server-and-GAM). It covers the GAM-side setup: orders/line items and the passback creative that makes the [GAM passback flow](Path-3-‐-Prebid-Server-and-GAM#how-the-gam-passback-works) work. It's based on Prebid's own [Mobile GAM Setup for Header Bidding](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html) guide — this page covers the banner (3rd-party HTML) case only.
 
 ## 1. Set up the order and line items
 
@@ -18,7 +18,7 @@ For the full walkthrough of creating the advertiser, order, and line items, see 
 |---|---|
 | Display Banner | Third party HTML |
 
-Instead of rendering the actual ad creative in GAM, this HTML creative just signals the SDK that a winning bid is ready to render. The SDK's `GamBannerEventHandler` does the actual rendering — see [how the GAM passback works](Path-3-Prebid-Server-and-GAM#how-the-gam-passback-works).
+Instead of rendering the actual ad creative in GAM, this HTML creative just signals the SDK that a winning bid is ready to render. The SDK's `GamBannerEventHandler` does the actual rendering — see [how the GAM passback works](Path-3-‐-Prebid-Server-and-GAM#how-the-gam-passback-works).
 
 **Creative body:**
 
@@ -36,4 +36,4 @@ Attach this creative to every line item used for Path 3 banner slots. When GAM s
 
 - [GAM with Prebid guide](https://docs.prebid.org/adops/step-by-step.html) — advertiser/order/line item setup
 - [Mobile GAM Setup for Header Bidding](https://docs.prebid.org/adops/mobile-rendering-gam-line-item-setup.html) — the source for this page, including the Rewarded Video creative setup (not covered here)
-- [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM) — the SDK-side half of this integration
+- [Path 3 — Prebid Server + Google Ad Manager](Path-3-‐-Prebid-Server-and-GAM) — the SDK-side half of this integration

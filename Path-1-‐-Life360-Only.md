@@ -5,7 +5,7 @@
 
 Call `Life360Ads.initializeWithoutPrebid()` once at app launch, typically from `application(_:didFinishLaunchingWithOptions:)`. This skips the Prebid Server status check and tells every ad unit created afterward to skip the Prebid Server bid request entirely — only the Life360 request runs.
 
-`PrebidMobile/Swift/Nativo/Life360Ads.swift`
+`PrebidMobile/Swift/Life360/Life360Ads.swift`
 
 ```swift
 import Life360AdsSDK
@@ -54,4 +54,4 @@ extension MyViewController: BannerViewDelegate {
 ```
 
 ---
-Next: [Path 2 — Prebid Server](Path-2-Prebid-Server)
+Next: [Path 2 — Prebid Server](Path-2-‐-Prebid-Server)

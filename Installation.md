@@ -10,7 +10,7 @@ This wiki documents three supported integration paths. Pick the one that matches
 | **2** | You want Prebid Server's header-bidding auction (plus Life360 as an extra demand source), and the SDK's own rendering engine — without routing through an ad server like GAM. | The SDK requests bids from both Life360 and Prebid Server, picks the winner, and renders it itself. |
 | **3** | You already serve ads through Google Ad Manager and want Prebid Server + Life360 demand competing for those same ad slots. | The SDK requests bids from Life360 and Prebid Server, sets GAM targeting for the winner, lets GAM make the final call, and renders the SDK's creative if a Prebid/Life360 bid wins the GAM auction. |
 
-See [Path 1](Path-1-Life360-Only), [Path 2](Path-2-Prebid-Server), and [Path 3](Path-3-Prebid-Server-and-GAM) for full setup instructions.
+See [Path 1](Path-1-‐-Life360-Only), [Path 2](Path-2-‐-Prebid-Server), and [Path 3](Path-3-‐-Prebid-Server-and-GAM) for full setup instructions.
 
 Already integrated with upstream Prebid Mobile iOS? See the [Migration Guide](https://github.com/life360-oss/life360-ads-sdk-ios/blob/develop/MIGRATION.md) — for most apps it is a mechanical dependency- and import-rename with no source changes.
 
@@ -36,7 +36,7 @@ then check the products your integration path needs:
 Pull only the pods your integration path needs; `Life360AdsSDK` is the only one required for Paths 1 and 2:
 
 ```ruby
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 target 'MyAmazingApp' do
     use_frameworks!
@@ -49,4 +49,4 @@ end
 > **Import names.** Every source file that touches the SDK imports `Life360AdsSDK` (and `Life360AdsSDKGAMEventHandlers` for Path 3). Class names are unchanged from upstream Prebid Mobile — e.g. `Prebid`, `Targeting`, `BannerView`, `InterstitialRenderingAdUnit`, `GAMUtils`.
 
 ---
-Next: [Path 1 — Life360 Only](Path-1-Life360-Only)
+Next: [Path 1 — Life360 Only](Path-1-‐-Life360-Only)

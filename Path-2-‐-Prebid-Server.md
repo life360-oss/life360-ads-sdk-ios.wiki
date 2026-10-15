@@ -53,4 +53,4 @@ bannerView?.loadAd()
 > **Same config ID for both demand sources.** You do not need a separate Life360 placement identifier — the `configID` you pass to `BannerView` is used to resolve both the Prebid Server stored request and the Life360 bid request.
 
 ---
-Next: [Path 3 — Prebid Server + Google Ad Manager](Path-3-Prebid-Server-and-GAM)
+Next: [Path 3 — Prebid Server + Google Ad Manager](Path-3-‐-Prebid-Server-and-GAM)

@@ -4,10 +4,10 @@ The SDK supports toggling Prebid Server demand off within a single BannerView in
 
 ```swift
 // Initialize Prebid as normal
-PrebidMobile.initializeSdk(applicationContext, serverURL)
+try? Prebid.initializeSDK(serverURL: serverURL)
 
 // Create your banner view and update the config
-val life360OnlyBanner = BannerView(this, configId, adSize)
+let life360OnlyBanner = BannerView(frame: frame, configID: configID, adSize: adSize)
 life360OnlyBanner.adUnitConfig.prebidServerEnabled = false
 ```
 

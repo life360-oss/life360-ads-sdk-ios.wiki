@@ -8,4 +8,4 @@ This wiki focuses on banner ads end-to-end, and interstitials for Path 3. Every 
 | Interstitial | `InterstitialRenderingAdUnit` | `init(configID:)` or `init(configID:minSizePercentage:)` | `init(configID:eventHandler:)` with `GAMInterstitialEventHandler` |
 
 ---
-Next: [Life360-Specific Features](Life360-Specific-Features)
+Next: [Distinguishing a Life360 win](Distinguishing-a-Life360-win)
