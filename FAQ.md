@@ -22,9 +22,11 @@ No, because the Prebid SDK is an open-source SDK, that doesn’t have a single d
 However, here is the list of items that the app developer can add to the application’s privacy manifest to cover Prebid SDK activity and data consumption:
 
 * `NSPrivacyTracking` - true. Because Prebid SDK collects IDFA.
-* `NSPrivacyTrackingDomains` - the tracking domain for the PBS.
+* `NSPrivacyTrackingDomains` - the tracking domain for the PBS, plus `exchange.postrelease.com`, the Life360 exchange that every integration path requests bids from.
 
 Pay attention - if `NSPrivacyTracking` is true, the tracking domain is provided, and the user doesn’t allow the app to track him or her, iOS will block the bid requests. Prebid SDK supports tracking and non-tracking endpoints. See [SDK initialization](https://docs.prebid.org/prebid-mobile/pbm-api/ios/code-integration-ios.html#handling-tracking-domains) for more details.
+
+The Life360 exchange has no separate non-tracking endpoint. If `exchange.postrelease.com` is listed and the user declines tracking, iOS blocks the Life360 bid request: on Paths 2 and 3 only Prebid Server demand competes, and on Path 1 no ad is returned.
 
 * `NSPrivacyCollectedDataTypes` array should contain the following `NSPrivacyCollectedDataType` items: `NSPrivacyCollectedDataTypePreciseLocation`, `NSPrivacyCollectedDataTypeCoarseLocation`,`NSPrivacyCollectedDataTypeDeviceID`, `NSPrivacyCollectedDataTypeProductInteraction`, `NSPrivacyCollectedDataTypeAdvertisingData`.
 
